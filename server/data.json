@@ -1,0 +1,25 @@
+{
+  "customers": [
+    {
+      "first_name": "`ada",
+      "surname": "",
+      "middle_name": "",
+      "dob": "",
+      "address": "",
+      "developer_flag": false,
+      "id": 1,
+      "reg_date": "2025-06-15"
+    },
+    {
+      "first_name": "ada",
+      "surname": "david",
+      "middle_name": "m. ",
+      "dob": "2006-10-19",
+      "address": "35 Karounwi street, Lagos.",
+      "developer_flag": true,
+      "id": 2,
+      "reg_date": "2025-06-15"
+    }
+  ],
+  "orders": []
+}
