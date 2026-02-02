@@ -1,5 +1,14 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional
+from datetime import datetime, date
+from enum import Enum
+
+from enum import Enum
+
+class PaymentMethod(str, Enum):
+    card = "card"
+    cash = "cash"
+    mobile_payment = "mobile_payment"
 
 class CustomerCreate(BaseModel):
     first_name: str
@@ -18,11 +27,11 @@ class CustomerOut(BaseModel):
     middle_name: Optional[str] = None
     dob: Optional[str] = None
     address: Optional[str] = None
-    developer_flag: bool
-    reg_date: Optional[str]
-
-    class Config:
-        orm_mode = True
+    developer_flag: Optional[bool]
+    reg_date: date = Field(default_factory=date.today)
+    model_config = {
+        "from_attributes": True
+    }
 
 class CustomerUpdate(BaseModel):
     first_name: Optional[str] = None
@@ -32,5 +41,29 @@ class CustomerUpdate(BaseModel):
     address: Optional[str] = None
     developer_flag: Optional[bool] = None
 
+    model_config = {
+        "from_attributes": True
+    }
+
+
+class OrderCreate(BaseModel):
+    product_name: str
+    quantity: int
+    total_price: float
+    customer_id: int
+    special_instructions: Optional[str] = None
+    payment_method: PaymentMethod = PaymentMethod.card
+    next_reservation_date: Optional[datetime] = None
+
+class OrderOut(BaseModel):
+    id: int
+    product_name: str
+    quantity: int
+    total_price: float
+    customer: CustomerOut
+    special_instructions: Optional[str] = None
+    payment_method: PaymentMethod = PaymentMethod.card
+    next_reservation_date: Optional[datetime] = None
+
     class Config:
-        orm_mode = True
+        from_attributes = True
